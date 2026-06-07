@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Me</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#667eea,#764ba2);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+background:white;
+width:90%;
+max-width:450px;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.emoji{
+font-size:80px;
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:10px;
+box-sizing:border-box;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+button{
+margin-top:15px;
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#667eea;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+opacity:.9;
+}
+
+#status{
+margin-top:15px;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<div class="emoji">😊</div>
+
+<h2>Hi!</h2>
+<p>Send me a message</p>
+
+<input type="text" id="name" placeholder="Your Name">
+
+<textarea id="message" placeholder="Type your message here"></textarea>
+
+<button onclick="sendMail()">Send Message</button>
+
+<div id="status"></div>
+</div>
+
+<script>
+emailjs.init({
+publicKey: "9UIdCf4CpriFACAB9"
+});
+
+window.onload = function(){
+alert("😊 Hi! Welcome to my website.");
+}
+
+function sendMail(){
+
+let name = document.getElementById("name").value;
+let message = document.getElementById("message").value;
+
+if(name === "" || message === ""){
+alert("Please fill all fields.");
+return;
+}
+
+emailjs.send(
+"service_ttwr4lh",
+"template_01z0jrf",
+{
+from_name: name,
+message: message
+}
+)
+.then(function() {
+document.getElementById("status").innerHTML =
+"✅ Message sent successfully!";
+})
+.catch(function(error) {
+document.getElementById("status").innerHTML =
+"❌ Error sending message!";
+console.log(error);
+});
+}
+</script>
+
+</body>
+</html>
